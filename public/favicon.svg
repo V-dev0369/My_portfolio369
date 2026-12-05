@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="16" fill="#080D1B" />
+  <rect x="2" y="2" width="60" height="60" rx="14" stroke="url(#borderGrad)" stroke-width="1.5" />
+  <path
+    d="M18 19L32 47L46 19"
+    stroke="url(#vGrad)"
+    stroke-width="4.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <circle cx="18" cy="19" r="3" fill="#6366F1" />
+  <circle cx="46" cy="19" r="3" fill="#A855F7" />
+  <circle cx="32" cy="47" r="3.2" fill="#F8FAFC" />
+  <defs>
+    <linearGradient id="vGrad" x1="18" y1="19" x2="46" y2="47" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6366F1" />
+      <stop offset="1" stop-color="#A855F7" />
+    </linearGradient>
+    <linearGradient id="borderGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6366F1" stop-opacity="0.5" />
+      <stop offset="1" stop-color="#A855F7" stop-opacity="0.2" />
+    </linearGradient>
+  </defs>
+</svg>
