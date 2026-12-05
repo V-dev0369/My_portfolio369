@@ -90,9 +90,8 @@ export const portfolioConfig = {
       'Automation Explorer',
       'C++ Learner',
     ],
-    // PLACEHOLDER: Add your resume PDF at `public/resume.pdf` and set `isResumePlaceholder: false`
-    resumeUrl: '',
-    isResumePlaceholder: true,
+    resumeUrl: '/resume.pdf',
+    isResumePlaceholder: false,
   },
 
   contact: {
