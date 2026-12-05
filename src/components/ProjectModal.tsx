@@ -80,11 +80,18 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
               {project.screenshots && project.screenshots.length > 0 ? (
                 <div className="space-y-3">
                   <div className="overflow-hidden rounded-xl border border-white/10 bg-[#080D1B]">
-                    <img
-                      src={project.screenshots[activeScreenshot]?.src ?? project.screenshots[0].src}
-                      alt={project.screenshots[activeScreenshot]?.alt ?? project.screenshots[0].alt}
-                      className="max-h-80 w-full object-contain bg-[#080D1B]"
-                    />
+                    <AnimatePresence mode="wait">
+                      <motion.img
+                        key={project.screenshots[activeScreenshot]?.src ?? project.screenshots[0].src}
+                        initial={{ opacity: 0, scale: 0.99 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        exit={{ opacity: 0 }}
+                        transition={{ duration: 0.2 }}
+                        src={project.screenshots[activeScreenshot]?.src ?? project.screenshots[0].src}
+                        alt={project.screenshots[activeScreenshot]?.alt ?? project.screenshots[0].alt}
+                        className="max-h-80 w-full bg-[#080D1B] object-contain"
+                      />
+                    </AnimatePresence>
                   </div>
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <p className="font-mono text-[11px] text-[#94A3B8]">

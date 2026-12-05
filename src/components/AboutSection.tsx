@@ -27,40 +27,37 @@ export function AboutSection() {
 
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Narrative */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.5, delay: 0.05 }}
-            className="space-y-5 lg:col-span-7"
-          >
+          <div className="space-y-5 lg:col-span-7">
             {about.paragraphs.map((paragraph, index) => (
-              <p
+              <motion.p
                 key={index}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.45, delay: index * 0.06 }}
                 className="text-base leading-relaxed text-[#94A3B8] sm:text-[1.0625rem]"
               >
                 {paragraph}
-              </p>
+              </motion.p>
             ))}
-          </motion.div>
+          </div>
 
           {/* Structured Highlights */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.5, delay: 0.12 }}
-            className="grid gap-4 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1"
-          >
+          <div className="grid gap-4 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1">
             {about.highlights.map((item, idx) => {
               const Icon = HIGHLIGHT_ICONS[idx % HIGHLIGHT_ICONS.length];
               return (
-                <div
+                <motion.div
                   key={item.label}
-                  className="rounded-2xl border border-white/10 bg-[#0D1425]/80 p-5 transition-colors hover:border-[#6366F1]/40"
+                  initial={{ opacity: 0, x: 16 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.45, delay: idx * 0.07 }}
+                  whileHover={{ y: -2 }}
+                  className="group rounded-2xl border border-white/10 bg-[#0D1425]/80 p-5 transition-colors hover:border-[#6366F1]/40"
                 >
                   <div className="flex items-start gap-4">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-[#080D1B] text-[#6366F1]">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-[#080D1B] text-[#6366F1] transition-transform duration-300 group-hover:scale-105 group-hover:border-[#6366F1]/40">
                       <Icon className="h-5 w-5" />
                     </div>
                     <div>
@@ -75,10 +72,10 @@ export function AboutSection() {
                       </p>
                     </div>
                   </div>
-                </div>
+                </motion.div>
               );
             })}
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

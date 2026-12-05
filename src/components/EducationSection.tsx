@@ -21,7 +21,16 @@ export function EducationSection() {
           </h2>
         </motion.div>
 
-        <div className="relative border-l border-white/15 pl-6 sm:pl-8">
+        <div className="relative pl-6 sm:pl-8">
+          <motion.span
+            aria-hidden="true"
+            initial={{ scaleY: 0 }}
+            whileInView={{ scaleY: 1 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.6, ease: 'easeOut' }}
+            style={{ originY: 0 }}
+            className="absolute bottom-0 left-0 top-0 w-px bg-gradient-to-b from-[#6366F1] via-[#A855F7]/60 to-white/10"
+          />
           {portfolioConfig.education.map((edu) => (
             <motion.div
               key={edu.institution}
@@ -29,14 +38,15 @@ export function EducationSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.45 }}
-              className="relative rounded-2xl border border-white/10 bg-[#0D1425]/85 p-6 sm:p-8"
+              whileHover={{ y: -2 }}
+              className="relative rounded-2xl border border-white/10 bg-[#0D1425]/85 p-6 transition-colors hover:border-[#6366F1]/40 sm:p-8"
             >
               {/* Timeline dot */}
               <span
                 aria-hidden="true"
-                className="absolute -left-[33px] top-7 flex h-4 w-4 items-center justify-center rounded-full border border-[#6366F1] bg-[#080D1B] sm:-left-[41px]"
+                className="absolute -left-[32px] top-7 flex h-4 w-4 items-center justify-center rounded-full border border-[#6366F1] bg-[#080D1B] sm:-left-[40px]"
               >
-                <span className="h-2 w-2 rounded-full bg-[#6366F1]" />
+                <span className="h-2 w-2 animate-pulse rounded-full bg-[#6366F1]" />
               </span>
 
               <div className="flex flex-wrap items-start justify-between gap-4">

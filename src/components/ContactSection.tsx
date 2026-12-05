@@ -192,13 +192,15 @@ export function ContactSection() {
               </div>
 
               <div className="mt-5 flex items-center justify-end">
-                <button
+                <motion.button
                   type="submit"
+                  whileHover={{ y: -1 }}
+                  whileTap={{ scale: 0.98 }}
                   className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#6366F1] px-6 py-2.5 text-xs font-semibold tracking-wider text-white uppercase transition-colors hover:bg-[#5558E6]"
                 >
                   <Send className="h-3.5 w-3.5" />
                   <span>Open in Email App</span>
-                </button>
+                </motion.button>
               </div>
             </form>
           </motion.div>

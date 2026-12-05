@@ -47,9 +47,13 @@ export function SkillsSection() {
                 className="group rounded-2xl border border-white/10 bg-[#0D1425]/85 p-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#6366F1]/40"
               >
                 <div className="flex items-center gap-3.5">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-[#080D1B] text-[#6366F1] transition-colors group-hover:border-[#6366F1]/40 group-hover:text-[#A855F7]">
+                  <motion.div
+                    whileHover={{ rotate: 6, scale: 1.06 }}
+                    transition={{ type: 'spring', stiffness: 320, damping: 20 }}
+                    className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-[#080D1B] text-[#6366F1] transition-colors group-hover:border-[#6366F1]/40 group-hover:text-[#A855F7]"
+                  >
                     <Icon className="h-5 w-5" />
-                  </div>
+                  </motion.div>
                   <div>
                     <h3 className="text-base font-semibold text-[#F8FAFC]">{category.title}</h3>
                     <p className="text-xs text-[#94A3B8]">{category.subtitle}</p>
@@ -57,9 +61,14 @@ export function SkillsSection() {
                 </div>
 
                 <ul className="mt-6 space-y-2.5">
-                  {category.items.map((skill) => (
-                    <li
+                  {category.items.map((skill, sIdx) => (
+                    <motion.li
                       key={skill.name}
+                      initial={{ opacity: 0, x: -8 }}
+                      whileInView={{ opacity: 1, x: 0 }}
+                      viewport={{ once: true, amount: 0.2 }}
+                      transition={{ duration: 0.35, delay: idx * 0.05 + sIdx * 0.04 }}
+                      whileHover={{ x: 3 }}
                       className="rounded-xl border border-white/5 bg-[#080D1B]/70 px-4 py-3 transition-colors hover:border-white/15"
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -73,7 +82,7 @@ export function SkillsSection() {
                       {skill.note && (
                         <p className="mt-1 text-xs text-[#94A3B8]">{skill.note}</p>
                       )}
-                    </li>
+                    </motion.li>
                   ))}
                 </ul>
               </motion.article>

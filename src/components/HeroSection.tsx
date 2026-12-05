@@ -2,6 +2,8 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowDownRight, Download, Mail, X } from 'lucide-react';
 import { useState } from 'react';
 import { portfolioConfig } from '../config/portfolio';
+import { DeveloperTerminal } from './DeveloperTerminal';
+import { NeuralBackground } from './NeuralBackground';
 import { NeuralSphere } from './NeuralSphere';
 import { GitHubIcon, LinkedInIcon } from './SocialIcons';
 
@@ -34,40 +36,69 @@ export function HeroSection() {
       id="home"
       className="relative flex min-h-screen items-center overflow-hidden pt-20 pb-16 sm:pt-24 sm:pb-20"
     >
-      {/* Subtle ambient background */}
-      <div className="bg-subtle-grid pointer-events-none absolute inset-0 opacity-60" />
+      {/* Subtle ambient background & AI neural network */}
+      <div className="bg-subtle-grid pointer-events-none absolute inset-0 opacity-50" />
+      <NeuralBackground />
       <div className="pointer-events-none absolute -top-40 left-1/4 h-96 w-96 rounded-full bg-[#6366F1]/10 blur-[120px]" />
       <div className="pointer-events-none absolute bottom-0 right-1/5 h-80 w-80 rounded-full bg-[#A855F7]/10 blur-[120px]" />
 
       <div className="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-8 lg:px-8">
         {/* Left Column */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, ease: 'easeOut' }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.4 }}
           className="lg:col-span-7"
         >
-          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/10 bg-[#0D1425]/90 px-3.5 py-1.5">
-            <span className="h-2 w-2 rounded-full bg-[#6366F1]" />
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, ease: 'easeOut' }}
+            className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/10 bg-[#0D1425]/90 px-3.5 py-1.5"
+          >
+            <span className="h-2 w-2 animate-pulse rounded-full bg-[#6366F1]" />
             <span className="font-mono text-xs font-medium tracking-[0.16em] text-[#94A3B8]">
               {profile.heroLabel}
             </span>
+          </motion.div>
+
+          <div className="overflow-hidden">
+            <motion.h1
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+              className="text-3xl font-semibold tracking-tight text-[#F8FAFC] sm:text-5xl lg:text-[3.5rem] lg:leading-[1.1]"
+            >
+              {profile.heroHeading}
+            </motion.h1>
           </div>
 
-          <h1 className="text-3xl font-semibold tracking-tight text-[#F8FAFC] sm:text-5xl lg:text-[3.5rem] lg:leading-[1.1]">
-            {profile.heroHeading}
-          </h1>
-
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#94A3B8] sm:text-lg">
+          <motion.p
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.16, ease: 'easeOut' }}
+            className="mt-5 max-w-2xl text-base leading-relaxed text-[#94A3B8] sm:text-lg"
+          >
             {profile.heroDescription}
-          </p>
+          </motion.p>
 
-          <p className="mt-3 text-sm font-medium tracking-wide text-[#6366F1]">
+          <motion.p
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, delay: 0.22, ease: 'easeOut' }}
+            className="mt-3 text-sm font-medium tracking-wide text-[#6366F1]"
+          >
             {profile.tagline}
-          </p>
+          </motion.p>
 
           {/* Professional Labels */}
-          <div className="mt-6 flex flex-wrap gap-2" aria-label="Focus Areas">
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, delay: 0.28, ease: 'easeOut' }}
+            className="mt-6 flex flex-wrap gap-2"
+            aria-label="Focus Areas"
+          >
             {profile.heroTags.map((tag) => (
               <span
                 key={tag}
@@ -76,28 +107,37 @@ export function HeroSection() {
                 {tag}
               </span>
             ))}
-          </div>
+          </motion.div>
 
           {/* CTA Buttons */}
-          <div className="mt-8 flex flex-wrap items-center gap-4">
-            <button
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, delay: 0.34, ease: 'easeOut' }}
+            className="mt-8 flex flex-wrap items-center gap-4"
+          >
+            <motion.button
               type="button"
+              whileHover={{ y: -2 }}
+              whileTap={{ scale: 0.98 }}
               onClick={handleExploreProjects}
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#6366F1] px-6 py-3 text-xs font-semibold tracking-wider text-white uppercase transition-all hover:bg-[#5558E6] active:scale-[0.99]"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#6366F1] px-6 py-3 text-xs font-semibold tracking-wider text-white uppercase transition-colors hover:bg-[#5558E6]"
             >
               <span>Explore My Projects</span>
               <ArrowDownRight className="h-4 w-4" />
-            </button>
+            </motion.button>
 
-            <button
+            <motion.button
               type="button"
+              whileHover={{ y: -2 }}
+              whileTap={{ scale: 0.98 }}
               onClick={handleResumeClick}
               className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-white/15 bg-[#0D1425]/90 px-6 py-3 text-xs font-semibold tracking-wider text-[#F8FAFC] uppercase transition-colors hover:border-[#A855F7]/50 hover:bg-[#0D1425]"
             >
               <Download className="h-4 w-4 text-[#A855F7]" />
               <span>Download Resume</span>
-            </button>
-          </div>
+            </motion.button>
+          </motion.div>
 
           {/* Social Links */}
           <div className="mt-8 flex items-center gap-3">
@@ -132,7 +172,7 @@ export function HeroSection() {
           </div>
         </motion.div>
 
-        {/* Right Column: Interactive Neural Sphere */}
+        {/* Right Column: Interactive Neural Sphere + Developer Terminal */}
         <motion.div
           initial={{ opacity: 0, scale: 0.96 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -140,6 +180,7 @@ export function HeroSection() {
           className="lg:col-span-5"
         >
           <NeuralSphere />
+          <DeveloperTerminal />
         </motion.div>
       </div>
 
