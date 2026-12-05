@@ -24,7 +24,7 @@ export interface ProjectItem {
   };
   features: { label: string; state: 'Implemented' | 'In Progress' | 'Planned' }[];
   contribution: string;
-  visualType: 'findit' | 'aris' | 'spendguard' | 'hospitality' | 'remoteok';
+  visualType: 'findit' | 'aris' | 'spendguard' | 'hospitality' | 'remoteok' | 'novaai';
 }
 
 export interface SkillItem {
@@ -374,6 +374,37 @@ export const portfolioConfig = {
       contribution:
         'Built and published the complete Python automation pipeline and Telegram bot integration.',
       visualType: 'remoteok',
+    },
+    {
+      id: 'nova-ai',
+      number: '06',
+      title: 'NOVAAI',
+      category: 'AI Assistant | Cross-Platform',
+      shortDescription:
+        'A modular AI assistant built using Python and Flutter, exploring clean separation between backend intelligence and a cross-platform client.',
+      status: 'In Development',
+      statusTone: 'purple',
+      technologies: ['Python', 'Flutter', 'Modular Architecture', 'AI Assistant'],
+      isPrivateRepo: true,
+      problemStatement:
+        'Monolithic assistant prototypes are hard to extend when adding new AI capabilities, tools, or client interfaces.',
+      proposedSolution:
+        'A modular assistant architecture pairing a Python intelligence backend with a responsive Flutter client interface.',
+      architecture: {
+        layers: [
+          { label: 'Flutter Client', detail: 'Cross-platform user interface for assistant interactions' },
+          { label: 'Python Core', detail: 'Modular assistant logic and capability routing' },
+          { label: 'Plugin Modules', detail: 'Extensible task and AI workflow handlers' },
+        ],
+      },
+      features: [
+        { label: 'Modular Python assistant backend', state: 'In Progress' },
+        { label: 'Flutter cross-platform interface', state: 'In Progress' },
+        { label: 'Extensible capability modules', state: 'Planned' },
+      ],
+      contribution:
+        'Designing the modular Python backend structure and Flutter client integration.',
+      visualType: 'novaai',
     },
   ] as ProjectItem[],
 

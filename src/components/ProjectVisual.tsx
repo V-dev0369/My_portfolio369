@@ -158,6 +158,31 @@ export function ProjectVisual({ type, compact = false }: ProjectVisualProps) {
           <path d="M306 96 L338 82 L328 114 L318 104 L306 96 Z" fill="rgba(99,102,241,0.35)" stroke="#6366F1" strokeWidth="1.5" strokeLinejoin="round" />
         </svg>
       )}
+
+      {type === 'novaai' && (
+        <svg viewBox="0 0 400 200" className="relative h-full w-full p-4">
+          {/* Flutter Client -> Python Core -> Modular Nodes */}
+          <rect x="34" y="48" width="96" height="104" rx="14" fill="#0D1425" stroke="rgba(255,255,255,0.14)" />
+          <rect x="48" y="64" width="68" height="12" rx="4" fill="rgba(99,102,241,0.22)" stroke="rgba(99,102,241,0.45)" />
+          <rect x="48" y="86" width="56" height="6" rx="3" fill="rgba(248,250,252,0.2)" />
+          <rect x="48" y="100" width="68" height="6" rx="3" fill="rgba(248,250,252,0.12)" />
+          <rect x="48" y="122" width="44" height="14" rx="7" fill="rgba(168,85,247,0.35)" />
+
+          <path d="M130 100 H168" stroke="#6366F1" strokeWidth="1.8" strokeDasharray="4 3" />
+          <rect x="168" y="62" width="76" height="76" rx="16" fill="rgba(99,102,241,0.14)" stroke="#A855F7" strokeWidth="1.5" />
+          <circle cx="206" cy="94" r="12" fill="rgba(168,85,247,0.3)" stroke="#A855F7" strokeWidth="1.5" />
+          <rect x="184" y="116" width="44" height="6" rx="3" fill="#F8FAFC" fillOpacity="0.75" />
+
+          <path d="M244 82 L286 58 M244 100 H286 M244 118 L286 142" stroke="rgba(99,102,241,0.5)" strokeWidth="1.5" />
+          {[42, 84, 126].map((y, idx) => (
+            <g key={y}>
+              <rect x="286" y={y} width="80" height="32" rx="8" fill="#0D1425" stroke="rgba(255,255,255,0.12)" />
+              <circle cx="302" cy={y + 16} r="4" fill={idx === 1 ? '#A855F7' : '#6366F1'} />
+              <rect x="314" y={y + 13} width="38" height="6" rx="3" fill="rgba(248,250,252,0.25)" />
+            </g>
+          ))}
+        </svg>
+      )}
     </div>
   );
 }
