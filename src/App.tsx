@@ -4,6 +4,7 @@ import { AchievementsSection } from './components/AchievementsSection';
 import { ContactSection } from './components/ContactSection';
 import { EducationSection } from './components/EducationSection';
 import { Footer } from './components/Footer';
+import { GrowthJourneySection } from './components/GrowthJourneySection';
 import { HeroSection } from './components/HeroSection';
 import { InnovationLabSection } from './components/InnovationLabSection';
 import { Navbar } from './components/Navbar';
@@ -21,6 +22,7 @@ export function App() {
           <SkillsSection />
           <ProjectsSection />
           <InnovationLabSection />
+          <GrowthJourneySection />
           <EducationSection />
           <AchievementsSection />
           <ContactSection />

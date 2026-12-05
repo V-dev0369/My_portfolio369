@@ -49,7 +49,7 @@ export function ContactSection() {
             className="lg:col-span-5"
           >
             <p className="font-mono text-xs font-medium tracking-[0.2em] text-[#6366F1] uppercase">
-              06 // Get In Touch
+              07 // Get In Touch
             </p>
             <h2 className="mt-2 text-3xl font-semibold tracking-tight text-[#F8FAFC] sm:text-4xl">
               {contact.heading}

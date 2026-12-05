@@ -14,7 +14,7 @@ export function EducationSection() {
           className="mb-10"
         >
           <p className="font-mono text-xs font-medium tracking-[0.2em] text-[#6366F1] uppercase">
-            05 // Academic Foundation
+            06 // Academic Foundation
           </p>
           <h2 className="mt-2 text-3xl font-semibold tracking-tight text-[#F8FAFC] sm:text-4xl">
             Education.
