@@ -16,10 +16,11 @@ const STATUS_BADGE_STYLES: Record<ProjectItem['statusTone'], string> = {
 interface ProjectCardProps {
   project: ProjectItem;
   index: number;
+  isSelected: boolean;
   onSelect: (project: ProjectItem) => void;
 }
 
-function ProjectCard({ project, index, onSelect }: ProjectCardProps) {
+function ProjectCard({ project, index, isSelected, onSelect }: ProjectCardProps) {
   const prefersReducedMotion = useReducedMotion();
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
@@ -47,6 +48,11 @@ function ProjectCard({ project, index, onSelect }: ProjectCardProps) {
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.1 }}
+      animate={
+        isSelected && !prefersReducedMotion
+          ? { scale: 0.96, opacity: 0.55 }
+          : { scale: 1, opacity: 1 }
+      }
       transition={{ duration: 0.45, delay: index * 0.05 }}
       style={
         prefersReducedMotion
@@ -193,6 +199,7 @@ export function ProjectsSection() {
               key={project.id}
               project={project}
               index={idx}
+              isSelected={selectedProject?.id === project.id}
               onSelect={setSelectedProject}
             />
           ))}
