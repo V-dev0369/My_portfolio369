@@ -94,8 +94,12 @@ export function Navbar() {
           }}
           className="group flex items-center gap-2.5 text-sm font-semibold tracking-[0.18em] text-[#F8FAFC] uppercase"
         >
-          <span className="flex h-7 w-7 items-center justify-center rounded-lg border border-white/15 bg-[#0D1425] text-xs font-bold text-[#6366F1] transition-colors group-hover:border-[#6366F1]/60">
-            V
+          <span className="h-7 w-7 overflow-hidden rounded-full border border-[#6366F1]/50 bg-[#0D1425] transition-colors group-hover:border-[#A855F7]/70">
+            <img
+              src={portfolioConfig.profile.profileImage}
+              alt="Varad Patil"
+              className="h-full w-full scale-[1.25] object-cover object-center"
+            />
           </span>
           <span>{portfolioConfig.profile.name}</span>
         </a>

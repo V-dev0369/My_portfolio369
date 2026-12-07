@@ -92,6 +92,7 @@ export const portfolioConfig = {
     ],
     resumeUrl: '/resume.pdf',
     isResumePlaceholder: false,
+    profileImage: '/images/profile.jpg',
   },
 
   contact: {
@@ -107,10 +108,9 @@ export const portfolioConfig = {
   about: {
     heading: 'Beyond the Code.',
     paragraphs: [
-      "I'm Varad Patil, a Computer Science Engineering student and technology enthusiast passionate about software development, artificial intelligence, automation, and emerging technologies.",
-      'My primary programming interest is Python development. I enjoy experimenting with AI tools, developing intelligent applications, exploring AI-assisted development, and learning how different technologies can work together.',
-      "I'm also learning C++, exploring embedded systems through Arduino, and investigating concepts related to Artificial General Intelligence (AGI).",
-      'I believe in learning through experimentation, building practical projects, and continuously improving my technical capabilities.',
+      "I'm Varad Patil, a First-Year Computer Science Engineering student at TKIET, passionate about Python development, Artificial Intelligence, automation, and emerging technologies.",
+      'I enjoy building practical software projects, experimenting with intelligent systems, and exploring innovative solutions to real-world problems.',
+      "I'm also learning C++, exploring Arduino and embedded systems, and developing my understanding of prompt engineering and AI orchestration.",
     ],
     highlights: [
       {
